@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> هديه ليڪي</title>
+
+
+<link rel="stylesheet" href="style3.css">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- 🎥 الفيديو -->
+<video autoplay muted loop id="bg-video">
+    <source src="7.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- 💌 عنوان -->
+<div class="info-title">
+    معلوماتك
+</div>
+
+<!-- 📋 صندوق المعلومات -->
+<div class="info-container">
+
+    <!-- الاسم + الصورة -->
+    <div class="info-row main-name">
+        <div class="text">
+            <span>اسمك:</span>
+            <strong>فاطمه هاني</strong>
+        </div>
+        <div class="profile-img">
+            <img src="K.png">
+        </div>
+    </div>
+
+    <div class="info-row">
+        <span>تاريخ ميلادك:</span>
+        <p>لا أتذڪر</p>
+    </div>
+
+    <div class="info-row">
+        <span>سنك:</span>
+        <p>18</p>
+    </div>
+
+    <div class="info-row">
+        <span>عدد أخواتك:</span>
+        <p>2</p>
+    </div>
+
+    <div class="info-row">
+        <span>اسم والدك:</span>
+        <p>هاني</p>
+    </div>
+
+    <div class="info-row">
+        <span>اسم والدتك:</span>
+        <p>لا أعرف</p>
+    </div>
+
+    <div class="info-row">
+        <span>رقمك:</span>
+        <p>01067486136</p>
+    </div>
+
+    <div class="info-row">
+        <span>أسماء أخواتك:</span>
+        <p>أبـرار و عمر</p>
+    </div>
+
+    <div class="info-row">
+        <span>محافظتك:</span>
+        <p>الشرقية</p>
+    </div>
+
+    <div class="info-row">
+        <span>بلدك:</span>
+        <p>القرين</p>
+    </div>
+
+    <div class="info-row">
+        <span> المؤهل:</span>
+        <p>شريعه و قانون بالمنصورة</p>
+    </div>
+
+    <div class="info-row">
+        <span> حلمي:</span>
+        <p>مستشاره</p>
+    </div>
+
+</div>
+
+
+
+<!-- 🍽️ الأكلات المفضلة -->
+<div class="fav-food-title" id="food">
+    أكلتك المفضلة
+</div>
+
+<div class="fav-food-container">
+
+    <div class="food-card">
+        <img src="6.jpg">
+        <span>بشاميل</span>
+    </div>
+
+    <div class="food-card">
+        <img src="y.jpg">
+        <span>مشويات</span>
+    </div>
+
+    <div class="food-card">
+        <img src="9.jpg">
+        <span>فراخ</span>
+    </div>
+
+    <div class="food-card">
+        <img src="G.jpg">
+        <span>كفتة</span>
+    </div>
+
+    <div class="food-card">
+        <img src="D.jpg">
+        <span>جمبري</span>
+    </div>
+
+    <div class="food-card">
+        <img src="C.jpg">
+        <span>سمك</span>
+    </div>
+
+</div>
+
+
+
+
+<!-- 🎨 الألوان المفضلة -->
+<div class="fav-color-title"id="colors">
+    الألوانك المفضلة
+</div>
+
+<div class="fav-color-container">
+
+    <div class="color-card sky">سماوي</div>
+    <div class="color-card red">أحمر</div>
+    <div class="color-card black">أسود</div>
+    <div class="color-card blue">أزرق</div>
+
+</div>
+
+
+<!-- 🎙️ شيوخك المفضلين -->
+<div class="fav-sheikh-title" id="sheikh">
+    شيوخك المفضلين
+</div>
+
+<div class="fav-sheikh-container">
+
+    <!-- الشيخ ياسر الدوسري -->
+    <div class="sheikh-card">
+        <img src="O.jpg" alt="ياسر الدوسري">
+        <span>ياسر الدوسري</span>
+        <button class="play-btn" data-audio="3.mp3">
+            <i class="fa-solid fa-play"></i> استمع
+        </button>
+    </div>
+
+    <!-- الشيخ ماهر معقلي -->
+    <div class="sheikh-card">
+        <img src="I.jpg" alt="ماهر معقلي">
+        <span>ماهر معقلي</span>
+        <button class="play-btn" data-audio="5.mp3">
+            <i class="fa-solid fa-play"></i> استمع
+        </button>
+    </div>
+
+</div>
+
+<!-- 🔊 عنصر الصوت المخفي -->
+<audio id="sheikh-audio"></audio>
+
+
+<!-- 🐾 حيوانها المفضل -->
+<div class="fav-animal-title" id="animal">
+    حيوانك المفضل
+</div>
+
+<div class="fav-animal-container">
+
+    <div class="animal-card">
+        <img src="F.jpg">
+        <span>خيل</span>
+    </div>
+
+</div>
+
+
+<!-- 🥤 مشروباتها المفضلة -->
+<div class="fav-drink-title"id="drink">
+    مشروباتك المفضلة
+</div>
+
+<div class="fav-drink-container">
+
+    <div class="drink-card">
+        <img src="8.jpg">
+        <span>قهوة</span>
+    </div>
+
+    <div class="drink-card">
+        <img src="N.jpg">
+        <span>عصاير</span>
+    </div>
+
+    <div class="drink-card">
+        <img src="B.jpg">
+        <span>عصير فراوله</span>
+    </div>
+
+    <div class="drink-card">
+        <img src="E.jpg">
+        <span>هوت شوڪلت</span>
+    </div>
+
+</div>
+
+ 
+ <!-- 🎯 أحلامك -->
+<div class="fav-dream-title"id="dream">
+    أحلامك وأهدافك
+</div>
+
+<div class="fav-dream-container">
+
+    <div class="dream-card">
+        <img src="7.jpg">
+        <span>الواقع</span>
+    </div>
+
+    <div class="dream-card">
+        <img src="5.png">
+        <span>الحلم</span>
+    </div>
+
+</div>
+
+<!-- 🎥 فيديو -->
+<!-- 🎥 فيديو -->
+<div class="dream-video">
+    <video controls poster="img-dream/video-cover.jpg">
+        <source src="1.mp4" type="video/mp4">
+        متصفحك لا يدعم الفيديو
+    </video>
+</div>
+
+<!-- 💌 رسالة -->
+<div class="dream-message">
+    هتوصـلي لـڪـل حـلـم نـفـسـك فـيـه 
+    يـمـڪـن الـطـࢪيق صـعـب شـويـة بـس إنـتِ أقـوى مـن أي حـاجـة
+    ڪـملي… لأن في يـوم هتشوفي نـفسـك فـي المـڪان اللـي بـتحـلـمي بـيـه 
+</div>
+ 
+ 
+
+
+<!-- 📖 قسم سور القرآن -->
+<div class="quran-title" id="quran">
+    لعلها تكون شفيعة ليكي ولي يوم القيامة
+</div>
+
+<div class="quran-container">
+
+    <!-- سورة الإخلاص -->
+    <div class="quran-card">
+        <div class="quran-header">
+            <img src="1.jpg" class="quran-img-wide">
+            <span>سورة الإخلاص</span>
+            <i class="fa-solid fa-book-quran"></i>
+        </div>
+
+        <audio class="quran-audio" controls data-repeat="3">
+            <source src="2.mp3" type="audio/mp3">
+            متصفحك لا يدعم الصوت
+        </audio>
+
+        <div class="quran-tafsir">
+            <strong>تفسير:</strong>
+            <p>سورة الإخلاص تدل على وحدانية الله تعالى، وتعلم المؤمن الإخلاص في العبادة، وأن الله أحد، الصمد، لم يلد ولم يولد، ولم يكن له كفواً أحد.</p>
+        </div>
+    </div>
+
+    <!-- سورة الفلق -->
+    <div class="quran-card">
+        <div class="quran-header">
+            <img src="2.jpg" class="quran-img-wide">
+            <span>سورة الفلق</span>
+            <i class="fa-solid fa-book-quran"></i>
+        </div>
+
+        <audio class="quran-audio" controls data-repeat="3">
+            <source src="4.mp3" type="audio/mp3">
+        </audio>
+
+        <div class="quran-tafsir">
+            <strong>تفسير:</strong>
+            <p>سورة الفلق هي دعاء للحماية من الشرور والآفات، ومن كل ما خلق الله من أذى، وتحث على الاعتصام بالله تعالى.</p>
+        </div>
+    </div>
+
+    <!-- سورة الناس -->
+    <div class="quran-card">
+        <div class="quran-header">
+            <img src="3.jpg" class="quran-img-wide">
+            <span>سورة الناس</span>
+            <i class="fa-solid fa-book-quran"></i>
+        </div>
+
+        <audio class="quran-audio" controls data-repeat="3">
+            <source src="5.mp3" type="audio/mp3">
+        </audio>
+
+        <div class="quran-tafsir">
+            <strong>تفسير:</strong>
+            <p>سورة الناس تحمي من وسوسة الشيطان ومن شرور البشر، وتحث على الاستعاذة بالله تعالى، القوي الحفيظ.</p>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+<!-- 👭 صديقتها المفضلة -->
+<div class="fav-friend-title"id="friend">
+    صديقتك المفضلة
+</div>
+
+<div class="fav-friend-container">
+
+    <div class="friend-card">
+        <img src="4.jpg">
+        <span>سـمـا</span>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+ 
+ <!-- 📱 حساباتها -->
+<div class="fav-social-title"id="social">
+    حسباتك
+</div>
+
+<div class="fav-social-container">
+
+    <!-- واتساب -->
+    <a href="https://wa.me/+201067486136?text=عامله أي  يـ فطومه اول موقع اعمله ويڪون ليڪي بتمنالك دايما السعاده هو انا معرفشي وبيجلي وسوسة شيطان انك م حبتني بس برضو بكدبه هقوله لا دي حبتني اكتر من نفسها بجد بتمنالك التوفيق وياريت يڪون الموقع عجبك " target="_blank" class="social-card">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>واتساب</span>
+    </a>
+
+    <!-- تيليجرام -->
+    <a href="https://t.me/+201067486136" target="_blank" class="social-card">
+        <i class="fa-brands fa-telegram"></i>
+        <span>تيليجرام</span>
+    </a>
+
+    <!-- انستجرام -->
+    <a href="https://www.instagram.com/fatema_hany.18?igsh=MXc0N2QxdXhwN3p3ZQ==" target="_blank" class="social-card">
+        <i class="fa-brands fa-instagram"></i>
+        <span>انستجرام</span>
+    </a>
+
+    <!-- تيك توك -->
+    <a href="https://vt.tiktok.com/ZSuoEgvUR/" target="_blank" class="social-card">
+        <i class="fa-brands fa-tiktok"></i>
+        <span>تيك توك</span>
+    </a>
+
+</div>
+
+
+
+
+
+<!-- 💬 الصراحة -->
+<div class="sarahah-title">
+    لو عايزه تتوصلي معايا لينك الصراحة
+</div>
+
+<div class="sarahah-box">
+
+    <span id="sarahahLink">
+        https://twet.link/loveherat
+    </span>
+
+    <button onclick="copySarahah()">
+        <i class="fa-solid fa-copy"></i>
+    </button>
+
+</div>
+
+
+
+
+
+
+<!-- 📝 صندوق الرسالة -->
+<div class="message-wrapper">
+
+    <!-- 💬 صندوق الرسالة -->
+    <div class="message-container" id="messageBox">
+
+        <!-- ✨ زر نسخ الرسالة -->
+        <!-- ✨ زر نسخ بدون ظل -->
+<button class="copy-btn" onclick="copyMessage()">
+    <i class="fa-regular fa-copy"></i>
+</button>
+        <p class="message-text">
+            اذيك ي فطومه عامله اي بتمني تكوني بخير دايما عايز منك طلب عايزك تجتهدي وتحققي حلمك
+            <br><br>
+              انا اول موقع اعمله وعملت ليكي الموقع ده بس م عملت عليه Back-end
+              يعني تخزين بيانات عشان الجهاز اللي معايا م مستحمل 
+              بس انا عملته ليكي هديه بس بجد انا عايز منك اي حاجه حتي لو نسيتني عادي كل اللي يهمني تكوني مبسوطه 
+              بس حتي لو حبتي غيري ربنا يرزقك السعاده وتكوني مبسوطه اهم حاجة 
+              بس ياريت تقبلي الموقع ده هديه مني ليكي 
+            <br><br>
+            ڪوني مبسوطه دائماً 
+            <br><br>
+            حققي حلمك عشانك وعشان اهلك لا تنساني في دعائك 
+        </p>
+
+        <!-- 🔹 زر النهاية -->
+        <button class="end-btn" onclick="window.location.href='index.html'">
+            النهاية <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+    </div>
+</div>
+
+<!-- 🎵 صندوق الموسيقى -->
+<div class="music-popup" id="musicBox">
+    <div class="music-content">
+        <p>🎧 شغل أغنيتك</p>
+        <button id="playMusic">
+            <i class="fa-solid fa-play"></i> تشغيل
+        </button>
+    </div>
+</div>
+
+<!-- 🔊 عنصر الصوت -->
+<audio id="bgMusic" src="6.mp3"></audio>
+
+<!-- 🔻 الشريط السفلي -->
+<div class="bottom-bar">
+
+    <!-- اسم الموقع -->
+    <div class="site-name">
+        حبي لـيـڪي
+    </div>
+
+    <!-- الأزرار -->
+    <div class="nav-buttons">
+
+        <!-- 🏠 هوم -->
+        <button class="nav-btn" id="homeBtn">
+            <i class="fa-solid fa-house"></i>
+        </button>
+
+        <!-- 🎵 موسيقى -->
+        <button class="nav-btn" id="musicBtn">
+            <i class="fa-solid fa-music"></i>
+        </button>
+
+        <!-- ➕ زر إضافي -->
+        <button class="nav-btn" id="plusBtn">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+
+    </div>
+</div>
+
+<!-- 📂 جروب الأزرار -->
+<div class="menu-popup" id="menuBox">
+
+    <!-- 🍽️ الأكل -->
+    <button onclick="goTo('food')">
+        <i class="fa-solid fa-burger"></i>
+    </button>
+
+    <!-- 🥤 المشروبات -->
+    <button onclick="goTo('drink')">
+        <i class="fa-solid fa-mug-hot"></i>
+    </button>
+
+    <!-- 📖 القرآن -->
+    <button onclick="goTo('quran')">
+        <i class="fa-solid fa-book-quran"></i>
+    </button>
+
+    <!-- 📱 حساباتها -->
+    <button onclick="goTo('social')">
+        <i class="fa-brands fa-instagram"></i>
+    </button>
+
+    <!-- 🐾 الحيوان -->
+    <button onclick="goTo('animal')">
+        <i class="fa-solid fa-paw"></i>
+    </button>
+
+    <!-- 🎧 الشيوخ (غيرنا السماعة) -->
+    <button onclick="goTo('sheikh')">
+        <i class="fa-solid fa-mosque"></i>
+    </button>
+
+    <!-- 🎨 الألوان -->
+    <button onclick="goTo('colors')">
+        <i class="fa-solid fa-palette"></i>
+    </button>
+
+    <!-- 🎯 الأحلام -->
+    <button onclick="goTo('dream')">
+        <i class="fa-solid fa-star"></i>
+    </button>
+
+    <!-- 👭 صديقتها -->
+    <button onclick="goTo('friend')">
+        <i class="fa-solid fa-user-group"></i>
+    </button>
+
+    <!-- ➡️ زر دخول للصفحة التالية -->
+    <button onclick="window.location.href='page2.html'">
+        <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+</div>
+
+
+
+ 
+<script>
+const audioPlayer = document.getElementById('sheikh-audio');
+const playButtons = document.querySelectorAll('.play-btn');
+
+playButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-audio');
+
+        // لو كان نفس الصوت شغال يوقفه
+        if(audioPlayer.src.includes(src) && !audioPlayer.paused){
+            audioPlayer.pause();
+            btn.querySelector('i').classList.replace('fa-pause', 'fa-play');
+            return;
+        }
+
+        // وقف كل الأزرار التانية
+        playButtons.forEach(b => {
+            b.querySelector('i').classList.replace('fa-pause', 'fa-play');
+        });
+
+        // شغل الصوت الجديد
+        audioPlayer.src = src;
+        audioPlayer.play();
+        btn.querySelector('i').classList.replace('fa-play', 'fa-pause');
+
+        audioPlayer.onended = () => {
+            btn.querySelector('i').classList.replace('fa-pause', 'fa-play');
+        };
+    });
+});
+
+
+
+// 🏠 يرجع لأول الصفحة
+document.getElementById("homeBtn").onclick = () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+};
+
+// 🎵 فتح صندوق الموسيقى
+const musicBtn = document.getElementById("musicBtn");
+const musicBox = document.getElementById("musicBox");
+const playBtn = document.getElementById("playMusic");
+const music = document.getElementById("bgMusic");
+
+musicBtn.onclick = () => {
+    musicBox.classList.add("active");
+};
+
+// تشغيل الموسيقى
+playBtn.onclick = () => {
+    music.play();
+    musicBox.classList.remove("active");
+};
+
+// ➕ زر إضافي (فاضي حالياً)
+document.getElementById("plusBtn").onclick = () => {
+    alert("هنا هنحط الأزرار اللي هتقول عليها 😉");
+};
+
+
+
+document.querySelectorAll('.quran-audio').forEach(audio => {
+    let repeat = parseInt(audio.dataset.repeat);
+    audio.addEventListener('ended', function() {
+        if(repeat > 1){
+            repeat--;
+            audio.currentTime = 0;
+            audio.play();
+        }
+    });
+});
+
+
+// 📂 1️⃣ زر ➕ (فتح وقفل الجروب)
+const plusBtn = document.getElementById("plusBtn");
+const menuBox = document.getElementById("menuBox");
+
+plusBtn.onclick = (e) => {
+    e.stopPropagation(); // يمنع القفل التلقائي
+    menuBox.classList.toggle("active"); // يفتح ويقفل الجروب
+};
+
+
+// 📍 2️⃣ التنقل بين الأقسام (Scroll)
+function goTo(sectionId){
+    document.getElementById(sectionId).scrollIntoView({
+        behavior: "smooth" // نزول ناعم
+    });
+
+    menuBox.classList.remove("active"); // يقفل الجروب بعد الضغط
+}
+
+
+// 🖱️ 3️⃣ قفل الجروب لو ضغطت في أي مكان بره
+document.addEventListener("click", (e) => {
+    if (!menuBox.contains(e.target) && e.target !== plusBtn) {
+        menuBox.classList.remove("active");
+    }
+});
+
+
+// ✋ 4️⃣ يمنع القفل لما تضغط جوه الجروب نفسه
+menuBox.addEventListener("click", (e) => {
+    e.stopPropagation();
+});
+// نسخ الرسالة بدون أي رسالة منبثقة
+function copyMessage() {
+    const text = document.querySelector('.message-text').innerText;
+    navigator.clipboard.writeText(text);
+}
+function copySarahah(){
+    const text = document.getElementById("sarahahLink").innerText;
+    navigator.clipboard.writeText(text);
+}
+</script>
+</body>
+</html>

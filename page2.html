@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هديه ليڪي</title>
+
+<!-- CSS -->
+<link rel="stylesheet" href="style2.css">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+<!-- 🎥 الفيديو -->
+<video autoplay muted loop id="bg-video">
+    <source src="7.mp4" type="video/mp4">
+</video>
+
+<!-- شريط علوي للموقع -->
+<div class="topBar">
+    <div class="siteName">حبي ليڪي</div>
+    <div class="topButtons">
+        <button class="topBtn" data-target="cards"><i class="fa-solid fa-house"></i></button>
+        <button class="topBtn" data-target="counter"><i class="fa-solid fa-hourglass-half"></i></button>
+        <button class="topBtn" data-target="videos"><i class="fa-solid fa-video"></i></button>
+        <button class="topBtn" data-target="message"><i class="fa-solid fa-envelope"></i></button>
+    </div>
+</div>
+
+<!-- 💌 عنوان -->
+<div class="cards-title">
+    دوسي علي الڪروت
+</div>
+
+<!-- 🖼️ الكروت -->
+<div class="cards-container">
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="card-front">ڪل</div>
+            <div class="card-back">
+                <img src="H.png">
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="card-front">سنه</div>
+            <div class="card-back">
+                <img src="Q.jpg">
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="card-front">وأنتي</div>
+            <div class="card-back">
+                <img src="J.png">
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="card-front">طيبه</div>
+            <div class="card-back">
+                <img src="A.png">
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="card-front">يأجمل </div>
+            <div class="card-back">
+                <img src="K.png">
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="card-front">بنوته</div>
+            <div class="card-back">
+                <img src="M.png">
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- 💖 عنوان العداد -->
+<div class="love-counter-title">
+    عداد وقتنا مع بعض
+</div>
+
+<!-- ⏳ العداد -->
+<div class="love-counter">
+
+    <div class="time-box">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span id="years">0</span>
+        <small>سنين</small>
+    </div>
+
+    <div class="time-box">
+        <i class="fa-solid fa-calendar-alt"></i>
+        <span id="months">0</span>
+        <small>شهور</small>
+    </div>
+
+    <div class="time-box">
+        <i class="fa-solid fa-calendar-day"></i>
+        <span id="days">0</span>
+        <small>أيام</small>
+    </div>
+
+    <div class="time-box">
+        <i class="fa-solid fa-clock"></i>
+        <span id="hours">0</span>
+        <small>ساعات</small>
+    </div>
+
+    <div class="time-box">
+        <i class="fa-solid fa-hourglass-half"></i>
+        <span id="minutes">0</span>
+        <small>دقايق</small>
+    </div>
+
+    <div class="time-box">
+        <i class="fa-solid fa-hourglass-end"></i>
+        <span id="seconds">0</span>
+        <small>ثواني</small>
+    </div>
+
+</div>
+
+<!-- 💌 مستطيل رسالة ليكي -->
+
+
+
+
+
+
+
+<div class="videoContainer">
+    <div class="videoLabel">فيديوهات ليڪي </div>
+    <video id="video1" class="videoPlayer">
+        <source src="3.mp4" type="video/mp4">
+    </video>
+    <div class="videoControls">
+        <button class="playPauseBtn"><i class="fa-solid fa-play"></i></button>
+        <button class="muteBtn"><i class="fa-solid fa-volume-xmark"></i></button>
+        <div class="videoProgressContainer">
+            <div class="videoProgress"></div>
+        </div>
+        <span class="videoDuration">0:00</span>
+    </div>
+</div>
+
+<div class="videoContainer">
+    <div class="videoLabel">فيديوهات ليڪي </div>
+    <video id="video2" class="videoPlayer">
+        <source src="4.mp4" type="video/mp4">
+    </video>
+    <div class="videoControls">
+        <button class="playPauseBtn"><i class="fa-solid fa-play"></i></button>
+        <button class="muteBtn"><i class="fa-solid fa-volume-xmark"></i></button>
+        <div class="videoProgressContainer">
+            <div class="videoProgress"></div>
+        </div>
+        <span class="videoDuration">0:00</span>
+    </div>
+</div>
+
+
+<div class="videoContainer">
+    <div class="videoLabel">فيديوهات ليڪي </div>
+    <video id="video3" class="videoPlayer">
+        <source src="5.mp4" type="video/mp4">
+    </video>
+    <div class="videoControls">
+        <button class="playPauseBtn"><i class="fa-solid fa-play"></i></button>
+        <button class="muteBtn"><i class="fa-solid fa-volume-xmark"></i></button>
+        <div class="videoProgressContainer">
+            <div class="videoProgress"></div>
+        </div>
+        <span class="videoDuration">0:00</span>
+    </div>
+</div>
+
+
+
+<div class="love-message-container">
+
+    <div class="love-message-bar">
+        رسـالـة لـيـڪـي 
+    </div>
+
+    <!-- الزر الأول -->
+    <button id="showMsgBtn">اضغط هنا لتشوف رسالتك</button>
+
+    <!-- صندوق الرسالة -->
+    <div id="messageBox">
+        <p id="messageText"></p>
+        <button id="goPageBtn">التالي</button>
+    </div>
+
+</div>
+
+
+
+
+<!-- 🎵 الشريط السفلي -->
+<div class="music-bar">
+
+    <!-- زر التشغيل -->
+    <div class="controls">
+        <i class="fa-solid fa-backward"></i>
+        <i class="fa-solid fa-play" id="playBtn"></i>
+        <i class="fa-solid fa-forward"></i>
+    </div>
+
+    <!-- اسم الأغنية -->
+    <div class="song-info">
+        <h3>اسم الأغنية</h3>
+        <p id="lyrics">...</p>
+    </div>
+
+    <!-- صوت -->
+    <div class="volume">
+        <i class="fa-solid fa-volume-high"></i>
+    </div>
+
+</div>
+
+<!-- 🎧 الصوت -->
+<audio id="audio" src="7.mp3"></audio>
+
+<script>
+const playBtn = document.getElementById("playBtn");
+const audio = document.getElementById("audio");
+const lyrics = document.getElementById("lyrics");
+
+let isPlaying = false;
+
+// كلمات الأغنية مع التوقيت بالمللي ثانية
+const lyricsData = [
+    { time: 0, text: "  " },      // تظهر من بداية الأغنية
+    { time: 3000, text: " " },  // تظهر بعد 3 ثواني
+    { time: 6000, text: "  " },      // تظهر بعد 6 ثواني
+    { time: 9000, text: "   " }      // تظهر بعد 9 ثواني
+];
+
+let lyricsInterval;
+
+playBtn.onclick = () => {
+    if (!isPlaying) {
+        audio.play();
+        playBtn.classList.replace("fa-play","fa-pause");
+        startLyrics();
+    } else {
+        audio.pause();
+        playBtn.classList.replace("fa-pause","fa-play");
+        clearInterval(lyricsInterval);
+    }
+    isPlaying = !isPlaying;
+};
+
+// دالة لتشغيل الكلمات حسب توقيت الأغنية
+function startLyrics() {
+    lyricsInterval = setInterval(() => {
+        const currentTime = audio.currentTime * 1000; // بالمللي ثانية
+        let currentLine = "";
+
+        for (let i = 0; i < lyricsData.length; i++) {
+            if (currentTime >= lyricsData[i].time) {
+                currentLine = lyricsData[i].text;
+            }
+        }
+
+        lyrics.innerText = currentLine;
+
+        // لو الأغنية خلصت
+        if (audio.ended) {
+            audio.currentTime = 0;   // ترجع من أولها
+            audio.play();            // تعيد التشغيل
+        }
+    }, 200); // كل 0.2 ثانية نتأكد من الوقت الحالي
+}
+function flipCard(card){
+    card.classList.toggle("flipped");
+}
+// ⏳ عداد الحب
+// ضع هنا تاريخ بداية حبك (YYYY, M-1, D, H, M, S)
+const startDate = new Date(2024, 7,5, 0, 0, 0); // مثال: 1 يناير 2023
+
+const yearsEl = document.getElementById("years");
+const monthsEl = document.getElementById("months");
+const daysEl = document.getElementById("days");
+const hoursEl = document.getElementById("hours");
+const minutesEl = document.getElementById("minutes");
+const secondsEl = document.getElementById("seconds");
+
+function updateCounter(){
+    const now = new Date();
+    let totalSeconds = Math.floor((now - startDate)/1000);
+
+    let years = Math.floor(totalSeconds / (365*24*60*60));
+    totalSeconds -= years * 365*24*60*60;
+
+    let months = Math.floor(totalSeconds / (30*24*60*60));
+    totalSeconds -= months * 30*24*60*60;
+
+    let days = Math.floor(totalSeconds / (24*60*60));
+    totalSeconds -= days * 24*60*60;
+
+    let hours = Math.floor(totalSeconds / 3600);
+    totalSeconds -= hours * 3600;
+
+    let minutes = Math.floor(totalSeconds / 60);
+    let seconds = totalSeconds - minutes*60;
+
+    setNumber(yearsEl, years);
+    setNumber(monthsEl, months);
+    setNumber(daysEl, days);
+    setNumber(hoursEl, hours);
+    setNumber(minutesEl, minutes);
+    setNumber(secondsEl, seconds);
+}
+
+// تحديث مع تأثير
+function setNumber(el, value){
+    if(el.innerText != value){
+        el.classList.add("update");
+        setTimeout(()=> el.classList.remove("update"),300);
+        el.innerText = value;
+    }
+}
+
+// تحديث كل ثانية
+updateCounter();
+setInterval(updateCounter,1000);
+
+
+// عناصر الصفحة
+const showBtn = document.getElementById("showMsgBtn");   
+const messageBox = document.getElementById("messageBox"); 
+const messageText = document.getElementById("messageText"); 
+const goPageBtn = document.getElementById("goPageBtn");   
+
+// الرسالة مقسمة لجمل طبيعية بالكلمات مفصولة
+const messageContent = ["فاطمة...مش عارف أبدأ منين بس ڪل اللي جـوايـا إنك وحشتيني بطريقة توجع القلب مش بس تشتاقله أنا سبتك مش ضعف ولا قلة حب سبتك عشان ربنا عشان ڪنت خايف أخدك في طريق ميڪونش فـيـه ࢪضـا ليه أنا صـابـࢪ والله صابر، وبستحمل البعد وأنا بدعي في كل صلاة إن ربنا يڪتبك من نصيبي ولو مش مڪتوب لينا نڪون سوا في الدنيا فأنا بدعي إنه يجمعني بيڪي في الآخرة في مكان مفيهوش فراق مفيهوش وجع ولو ربنا ڪتبلي الجنة برحمته أول أمنية هطلبها إنك تڪوني ليا وسط كل النعيم وسط حتى الحوࢪ العين هختارك إنتِ أنا زعلان موجوع بس راضي عشان اللي بينا ڪان صادق وكان لازم ينتهي بالطريقة اللي ترضي ربنا حتى لو ڪسرتنا بس قوليلي يـا تـࢪى نسيتي ولا لـسـه فـي مـڪان صغيـࢪ في قـلـبـك ليا زي ما إنتِ لسه ماليه قلبي كله وحشتيني ومش هبطل أدعي ليڪي حتى لو بقينا مجࢪد ذڪࢪى❤❤🥹"
+];
+
+// عرض كل جملة تدريجيًا حرف حرف
+function typeMessageSentences(sentences, element, callback){
+    element.style.opacity = 1;
+    element.textContent = ""; // استخدم textContent بدل innerText
+    let i = 0;
+
+    function showNextSentence(){
+        if(i < sentences.length){
+            if(element.textContent !== "") element.textContent += "\n\n"; // مسافة بين الجمل
+            let sentence = sentences[i];
+            let j = 0;
+
+            const interval = setInterval(()=>{
+                if(j < sentence.length){
+                    element.textContent += sentence[j];
+                    j++;
+                } else {
+                    clearInterval(interval);
+                    i++;
+                    setTimeout(showNextSentence, 500); // نصف ثانية بين الجمل
+                }
+            }, 100);
+        } else {
+            if(callback) callback();
+        }
+    }
+
+    showNextSentence();
+}
+
+// عند الضغط على زر العرض
+showBtn.addEventListener("click", ()=>{
+    showBtn.style.display = "none";       
+    messageBox.style.display = "block";   
+    typeMessageSentences(messageContent, messageText, ()=>{
+        goPageBtn.style.display = "inline-block"; 
+    });
+});
+
+// زر الانتقال للصفحة التالية
+goPageBtn.addEventListener("click", ()=>{
+    window.location.href ="page3.html"; 
+});
+
+document.querySelectorAll(".videoContainer").forEach(container => {
+    const video = container.querySelector("video");
+    const playPauseBtn = container.querySelector(".playPauseBtn");
+    const muteBtn = container.querySelector(".muteBtn");
+    const videoProgress = container.querySelector(".videoProgress");
+    const videoDuration = container.querySelector(".videoDuration");
+
+    playPauseBtn.addEventListener("click", () => {
+        if(video.paused){
+            video.play();
+            playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        } else {
+            video.pause();
+            playPauseBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        }
+    });
+
+    muteBtn.addEventListener("click", () => {
+        video.muted = !video.muted;
+        muteBtn.innerHTML = video.muted ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark"></i>';
+    });
+
+    video.addEventListener("timeupdate", ()=>{
+        const progressPercent = (video.currentTime / video.duration) * 100;
+        videoProgress.style.width = `${progressPercent}%`;
+
+        const minutes = Math.floor(video.currentTime / 60);
+        const seconds = Math.floor(video.currentTime % 60);
+        videoDuration.textContent = `${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+    });
+
+    container.querySelector(".videoProgressContainer").addEventListener("click", (e)=>{
+        const rect = e.currentTarget.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const newTime = (clickX / rect.width) * video.duration;
+        video.currentTime = newTime;
+    });
+});
+
+
+document.querySelectorAll(".topBtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const target = btn.dataset.target;
+        let element;
+
+        if(target === "cards"){
+            element = document.querySelector(".cards-title"); // كروت الصور
+        } else if(target === "counter"){
+            element = document.querySelector(".love-counter-title"); // العداد
+        } else if(target === "videos"){
+            element = document.querySelector(".videoContainer"); // أول فيديو (تقدر تضيف للفيديوهات كلها)
+        } else if(target === "message"){
+            element = document.querySelector(".love-message-container"); // الرسالة التفاعلية
+        }
+
+        if(element){
+            window.scrollTo({
+                top: element.offsetTop - 70, // تعويض للشريط العلوي
+                behavior: "smooth"
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>

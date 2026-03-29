@@ -1,0 +1,496 @@
+/* ==================================================
+   🌟 القاعدة الأساسية
+================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Amiri', serif; /* خط الأمير لكل النصوص */
+}
+
+body {
+    overflow-x: hidden; /* منع التمرير عرضياً */
+    overflow-y: auto;   /* السماح بالتمرير طولياً */
+    min-height: 400vh;
+    background: #000;
+}
+
+/* ==================================================
+   🎥 فيديو الخلفية
+================================================== */
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* طبقة شفافة فوق الفيديو */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+
+/* ==================================================
+   💖 محتوى منتصف الصفحة
+================================================== */
+.content {
+    text-align: center;
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.content h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.content p {
+    font-size: 20px;
+    opacity: 0.8;
+}
+
+/* ==================================================
+   🎵 شريط تشغيل الموسيقى السفلي
+================================================== */
+.music-bar {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    color: white;
+}
+
+/* أزرار التحكم */
+.controls i {
+    margin: 0 10px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.controls i:hover {
+    color: #ff4d6d;
+}
+
+/* معلومات الأغنية */
+.song-info {
+    text-align: center;
+}
+
+.song-info h3 {
+    font-size: 16px;
+}
+
+#lyrics {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-top: 5px;
+    animation: fade 3s ease-in-out;
+}
+
+/* أيقونات الصوت */
+.volume i {
+    font-size: 18px;
+}
+
+/* أنيميشن ظهور الكلمات */
+@keyframes fade {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0.8; }
+}
+
+/* ==================================================
+   📦 الصندوق الرئيسي والكروت
+================================================== */
+.main-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.hint-box {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+/* عنوان الكروت */
+.cards-title {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 12px 0;
+    border-radius: 15px;
+    color: white;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* حاوية الكروت */
+.cards-container {
+    position: absolute;
+    top: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+/* تصميم الكارت */
+.card {
+    perspective: 1000px;
+    height: 120px;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: 0.8s;
+    cursor: pointer;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* الوجهين */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-front {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 18px;
+    backdrop-filter: blur(10px);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+.card-back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* ==================================================
+   💖 عنوان العداد
+================================================== */
+.love-counter-title {
+    position: relative;
+    margin-top: 440px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 10px 25px;
+    border-radius: 10px;
+    color: white;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* العداد */
+.love-counter {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    width: 90%;
+    margin: 0 auto 60px auto;
+}
+
+.time-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    flex: 1 1 100px;
+    transition: 0.3s;
+    cursor: default;
+    color: white;
+}
+
+.time-box i {
+    font-size: 20px;
+    margin-bottom: 5px;
+    display: block;
+    transition: 0.3s;
+}
+
+.time-box span {
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 5px;
+    transition: 0.3s;
+}
+
+.time-box small {
+    display: block;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* تأثير عند تغيير الرقم */
+.time-box span.update {
+    transform: scale(1.3);
+    color: #ff4d6d;
+}
+
+/* ==================================================
+   💌 صندوق الرسالة
+================================================== */
+.love-message-container {
+    position: relative;
+    width: 90%;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.love-message-bar {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: white;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+#showMsgBtn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#showMsgBtn:hover {
+    background: #ff1a4d;
+}
+
+#messageText {
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: center;
+    opacity: 0;
+    white-space: pre-line;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    padding: 10px;
+    color: #ffffff;
+}
+
+#messageBox {
+    display: none;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+#goPageBtn {
+    display: none;
+    margin-top: 20px;
+    padding: 7px 20px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+#goPageBtn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.4);
+    background: linear-gradient(135deg, #ff6b81, #ff85b5);
+}
+
+#goPageBtn:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 6px 10px rgba(0,0,0,0.25);
+}
+
+/* ==================================================
+   📹 فيديوهات
+================================================== */
+.videoContainer {
+    width: 90%;
+    max-width: 800px;
+    margin: 30px auto;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.videoLabel {
+    width: 100%;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 10px;
+    padding: 5px 0;
+    background: rgba(255, 0, 100, 0.3);
+    border-radius: 10px;
+}
+
+.videoPlayer {
+    width: 100%;
+    border-radius: 10px;
+    max-height: 450px;
+    object-fit: cover;
+}
+
+.videoControls {
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.videoControls button {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.videoControls button:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+.videoProgressContainer {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.videoProgress {
+    height: 100%;
+    width: 0%;
+    background: #ff758c;
+}
+
+.videoDuration {
+    color: white;
+    font-size: 14px;
+    min-width: 40px;
+    text-align: right;
+}
+
+/* ==================================================
+   ⬆️ الشريط العلوي
+================================================== */
+.topBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.siteName {
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.topButtons {
+    display: flex;
+    gap: 12px;
+}
+
+.topBtn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.topBtn:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.35);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
